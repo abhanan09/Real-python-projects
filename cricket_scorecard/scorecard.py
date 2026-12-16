@@ -1,11 +1,19 @@
-
-
-runs = 0
-balls = 0
-valid_options = ["0" ,"1" ,"2" ,"3" ,"4" ,"6"]
+#cricket scorecard
 BALLS_PER_OVER = 6
+
 total_overs = 2
 max_balls = total_overs * BALLS_PER_OVER
+valid_options = ["0" ,"1" ,"2" ,"3" ,"4" ,"6" ,"w"]
+runs = 0
+balls = 0
+wickets = 0
+current = 0
+
+batters = [
+    {"name" : "Ali", "runs" : 0, "balls" : 0, "out" : False},
+    {"name" : "Hamza", "runs" : 0, "balls" : 0, "out" : False},
+    {"name" : "Usman", "runs" : 0, "balls" : 0, "out" : False}
+]
 
 
 def overs(balls):
@@ -23,7 +31,7 @@ def strikerate(runs, balls):
     return round(strike_rate, 2)
 
 while True:
-    result = input("ball result (0,1,2,3,4,6) or 'end': ").lower()
+    result = input("ball result (0,1,2,3,4,6,w) or 'end': ").lower()
 
     if result == "end":
         break
@@ -32,6 +40,10 @@ while True:
         result_int = int(result)
         runs += result_int
         balls += 1
+        batters[current]["runs"] += result_int
+        batters[current]["balls"] += 1
+        print(batters[current])
+
         if balls >= max_balls:
             print("Innings completed!")
             break
