@@ -63,6 +63,18 @@ while True:
             break
     else:
         print("Invalid value")
+
+print("\n---SCORECARD---")
+
+for batter in batters:
+    if batter["out"] == True:
+        status = "Out"
+    else:
+        status ="Not Out"
+
+    sr = strikerate(batter["runs"] , batter["balls"])    
+
+print(f"batters[current]['name']: batters[current]['runs'] (batters['balls']) {status}  SR {sr}")            
     
 print(f"Runs : {runs}")
 print(f"Overs : {overs(balls)}")
