@@ -37,17 +37,30 @@ while True:
         break
 
     if result in valid_options:
-        result_int = int(result)
-        runs += result_int
-        balls += 1
-        batters[current]["runs"] += result_int
-        batters[current]["balls"] += 1
-        print(batters[current])
+
+        if result == "w":
+            batters[current]["out"] = True
+            print("OUT")
+            wickets += 1
+            balls += 1
+            batters[current]["balls"] += 1
+            current += 1
+
+        else:
+            result_int = int(result)
+            runs += result_int
+            balls += 1
+            batters[current]["runs"] += result_int
+            batters[current]["balls"] += 1
+
 
         if balls >= max_balls:
             print("Innings completed!")
             break
 
+        if wickets == len(batters) - 1:
+            print("ALL OUT. Innings has ended")
+            break
     else:
         print("Invalid value")
     
