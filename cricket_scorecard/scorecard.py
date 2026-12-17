@@ -74,8 +74,8 @@ for batter in batters:
 
     sr = strikerate(batter["runs"] , batter["balls"])    
 
-print(f"batters[current]['name']: batters[current]['runs'] (batters['balls']) {status}  SR {sr}")            
+    print(f"{batter['name']}: {batter['runs']} ({batter['balls']}) {status}  SR {sr}")            
     
-print(f"Runs : {runs}")
+print(f"Total: {runs}/{wickets} ({overs(balls)})")
 print(f"Overs : {overs(balls)}")
 print(f"Strike rate : {strikerate(runs, balls)}")
