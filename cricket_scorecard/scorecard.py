@@ -1,4 +1,6 @@
 #cricket scorecard
+import random
+
 BALLS_PER_OVER = 6
 
 while True:
@@ -6,7 +8,52 @@ while True:
     if total_overs.isdigit() and int(total_overs) > 0:
         break
 
-    print("Enter a valid number") 
+    print("Enter a valid number")
+
+while True:
+    team_1 = input("Team 1 name: ").strip()
+    if team_1:
+        break
+    print("Name can't be empty")
+
+while True:
+    team_2 = input("Team 2 name: ").strip()
+    if team_2 and team_2.lower() != team_1.lower():
+        break
+    print("Name can't be empty or the same as Team 1")        
+
+print("---TOSS---")
+while True:
+    call = input(f"{team_1}, call it (heads/tails): ").lower()
+    if call in ["heads", "tails"]:
+      break
+    print("Type heads or tails") 
+
+flip = random.choice(["heads" , "tails"])
+print(f"Coin landed on {flip}")
+
+if call == flip:
+    toss_winner = team_1
+    toss_loser = team_2
+
+else:
+    toss_winner = team_2
+    toss_loser = team_1
+
+while True:
+    decision = input(f"{toss_winner}, choose bat or bowl: ").lower()
+    if decision in ["bat" , "ball"]:
+        break
+    print("Type bat or bowl")
+
+if decision == "bat":
+    batting_first = toss_winner
+    batting_second = toss_loser
+
+else:
+    batting_first = toss_loser
+    batting_second = toss_winner               
+    
 
 total_overs = int(total_overs)
 max_balls = total_overs * BALLS_PER_OVER
@@ -96,16 +143,16 @@ def play_innings(team_name , target=None):
 
     return runs
 
-first = play_innings("Team A")
-second = play_innings("Team B" , first)
+first = play_innings(batting_first)
+second = play_innings(batting_second , first)
 
 print("----MATCH RESULTS----")
 
 if second > first:
-    print("Team B won")
+    print(f"{batting_second} won")
 
 elif first > second:
-    print(f"Team A won by {first - second} runs")
+    print(f"{batting_first} won by {first - second} runs")
 
 else:
     print("Match tied")    
