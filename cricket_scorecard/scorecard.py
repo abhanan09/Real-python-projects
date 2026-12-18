@@ -19,7 +19,7 @@ def strikerate(runs, balls):
     strike_rate = runs / balls * 100
     return round(strike_rate, 2)
 
-def play_innings(team_name):
+def play_innings(team_name , target=None):
 
     print(f"==={team_name} batting===")
             
@@ -65,6 +65,10 @@ def play_innings(team_name):
             if wickets == len(batters) - 1:
                 print("ALL OUT. Innings has ended")
                 break
+
+            if target is not None and runs > target:
+                print("Target chased!")
+                break
         else:
             print("Invalid value")
 
@@ -86,7 +90,7 @@ def play_innings(team_name):
     return runs
 
 first = play_innings("Team A")
-second = play_innings("Team B")
+second = play_innings("Team B" , first)
 
 print("----MATCH RESULTS----")
 
