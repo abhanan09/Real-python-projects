@@ -1,7 +1,14 @@
 #cricket scorecard
 BALLS_PER_OVER = 6
 
-total_overs = 2
+while True:
+    total_overs = input("Match overs: ")
+    if total_overs.isdigit() and int(total_overs) > 0:
+        break
+
+    print("Enter a valid number") 
+
+total_overs = int(total_overs)
 max_balls = total_overs * BALLS_PER_OVER
 valid_options = ["0" ,"1" ,"2" ,"3" ,"4" ,"6" ,"w"]
 
@@ -98,7 +105,7 @@ if second > first:
     print("Team B won")
 
 elif first > second:
-    print("Team A won")
+    print(f"Team A won by {first - second} runs")
 
 else:
     print("Match tied")    
