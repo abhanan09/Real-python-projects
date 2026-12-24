@@ -3,12 +3,33 @@ import random
 
 BALLS_PER_OVER = 6
 
+def get_batters(team_name):
+    batters = []
+    print(f"\n Enter batters for {team_name}:")
+
+    for i in range(player_count):
+        name = input(f"Batter {i + 1}: ").strip()
+        if not name:
+            name =f"Player {i + 1}"
+            
+        batters.append({"name" : name , "runs" : 0 , "balls" : 0 , "out" : False})
+    return batters
+
+
 while True:
     total_overs = input("Match overs: ")
     if total_overs.isdigit() and int(total_overs) > 0:
         break
 
     print("Enter a valid number")
+
+while True:
+    player_count = input("players per team: ")
+    if player_count.isdigit() and int(player_count) >= 2:
+        break
+    print("Enter a whole number, at least 2")
+
+player_count = int(player_count)    
 
 while True:
     team_1 = input("Team 1 name: ").strip()
@@ -20,7 +41,10 @@ while True:
     team_2 = input("Team 2 name: ").strip()
     if team_2 and team_2.lower() != team_1.lower():
         break
-    print("Name can't be empty or the same as Team 1")        
+    print("Name can't be empty or the same as Team 1")   
+
+team_1_batters = get_batters(team_1)
+team_2_batters = get_batters(team_2)     
 
 print("---TOSS---")
 while True:
@@ -40,9 +64,11 @@ else:
     toss_winner = team_2
     toss_loser = team_1
 
+print(f"{toss_winner} has won the toss")    
+
 while True:
     decision = input(f"{toss_winner}, choose bat or bowl: ").lower()
-    if decision in ["bat" , "ball"]:
+    if decision in ["bat" , "bowl"]:
         break
     print("Type bat or bowl")
 
@@ -52,8 +78,15 @@ if decision == "bat":
 
 else:
     batting_first = toss_loser
-    batting_second = toss_winner               
-    
+    batting_second = toss_winner 
+
+if batting_first == team_1:
+    first_batters = team_1_batters
+    second_batters = team_2_batters
+
+else:
+    first_batters = team_2_batters
+    second_batters = team_1_batters                      
 
 total_overs = int(total_overs)
 max_balls = total_overs * BALLS_PER_OVER
@@ -73,7 +106,7 @@ def strikerate(runs, balls):
     strike_rate = runs / balls * 100
     return round(strike_rate, 2)
 
-def play_innings(team_name , target=None):
+def play_innings(team_name , batters ,  target=None):
 
     print(f"==={team_name} batting===")
             
@@ -82,11 +115,6 @@ def play_innings(team_name , target=None):
     wickets = 0
     current = 0
 
-    batters = [
-        {"name" : "Ali", "runs" : 0, "balls" : 0, "out" : False},
-        {"name" : "Hamza", "runs" : 0, "balls" : 0, "out" : False},
-        {"name" : "Usman", "runs" : 0, "balls" : 0, "out" : False}
-    ]
 
     while True:
         result = input("ball result (0,1,2,3,4,6,w) or 'end': ").lower()
@@ -143,8 +171,9 @@ def play_innings(team_name , target=None):
 
     return runs
 
-first = play_innings(batting_first)
-second = play_innings(batting_second , first)
+
+first = play_innings(batting_first , first_batters)
+second = play_innings(batting_second , second_batters , target=first)
 
 print("----MATCH RESULTS----")
 
