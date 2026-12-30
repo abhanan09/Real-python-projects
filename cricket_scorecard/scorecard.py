@@ -5,7 +5,7 @@ BALLS_PER_OVER = 6
 valid_options = ["0", "1", "2", "3", "4", "6", "w"]
 
 
-def get_batters(team_name):
+def get_batters(team_name , player_count):
     batters = []
     print(f"\nEnter batters for {team_name}:")
 
@@ -34,7 +34,7 @@ def strikerate(runs, balls):
     return round(strike_rate, 2)
 
 
-def play_innings(team_name, batters, target=None):
+def play_innings(team_name, batters, max_balls, target=None):
 
     print(f"==={team_name} batting===")
 
@@ -98,91 +98,94 @@ def play_innings(team_name, batters, target=None):
     return runs
 
 
-# ---------- MATCH SETUP ----------
+def play_match():
+        # ---------- MATCH SETUP ----------
 
-while True:
-    total_overs = input("Match overs: ")
-    if total_overs.isdigit() and int(total_overs) > 0:
-        break
-    print("Enter a valid number")
+    while True:
+        total_overs = input("Match overs: ")
+        if total_overs.isdigit() and int(total_overs) > 0:
+            break
+        print("Enter a valid number")
 
-total_overs = int(total_overs)
-max_balls = total_overs * BALLS_PER_OVER
+    total_overs = int(total_overs)
+    max_balls = total_overs * BALLS_PER_OVER
 
-while True:
-    player_count = input("Players per team: ")
-    if player_count.isdigit() and int(player_count) >= 2:
-        break
-    print("Enter a whole number, at least 2")
+    while True:
+        player_count = input("Players per team: ")
+        if player_count.isdigit() and int(player_count) >= 2:
+            break
+        print("Enter a whole number, at least 2")
 
-player_count = int(player_count)
+    player_count = int(player_count)
 
-while True:
-    team_1 = input("Team 1 name: ").strip()
-    if team_1:
-        break
-    print("Name can't be empty")
+    while True:
+        team_1 = input("Team 1 name: ").strip()
+        if team_1:
+            break
+        print("Name can't be empty")
 
-while True:
-    team_2 = input("Team 2 name: ").strip()
-    if team_2 and team_2.lower() != team_1.lower():
-        break
-    print("Name can't be empty or the same as Team 1")
+    while True:
+        team_2 = input("Team 2 name: ").strip()
+        if team_2 and team_2.lower() != team_1.lower():
+            break
+        print("Name can't be empty or the same as Team 1")
 
-team_1_batters = get_batters(team_1)
-team_2_batters = get_batters(team_2)
+    team_1_batters = get_batters(team_1 , player_count)
+    team_2_batters = get_batters(team_2 , player_count)
 
-# ---------- TOSS ----------
+    # ---------- TOSS ----------
 
-print("\n---TOSS---")
-while True:
-    call = input(f"{team_1}, call it (heads/tails): ").lower()
-    if call in ["heads", "tails"]:
-        break
-    print("Type heads or tails")
+    print("\n---TOSS---")
+    while True:
+        call = input(f"{team_1}, call it (heads/tails): ").lower()
+        if call in ["heads", "tails"]:
+            break
+        print("Type heads or tails")
 
-flip = random.choice(["heads", "tails"])
-print(f"Coin landed on {flip}")
+    flip = random.choice(["heads", "tails"])
+    print(f"Coin landed on {flip}")
 
-if call == flip:
-    toss_winner = team_1
-    toss_loser = team_2
-else:
-    toss_winner = team_2
-    toss_loser = team_1
+    if call == flip:
+        toss_winner = team_1
+        toss_loser = team_2
+    else:
+        toss_winner = team_2
+        toss_loser = team_1
 
-print(f"{toss_winner} has won the toss")
+    print(f"{toss_winner} has won the toss")
 
-while True:
-    decision = input(f"{toss_winner}, choose bat or bowl: ").lower()
-    if decision in ["bat", "bowl"]:
-        break
-    print("Type bat or bowl")
+    while True:
+        decision = input(f"{toss_winner}, choose bat or bowl: ").lower()
+        if decision in ["bat", "bowl"]:
+            break
+        print("Type bat or bowl")
 
-if decision == "bat":
-    batting_first = toss_winner
-    batting_second = toss_loser
-else:
-    batting_first = toss_loser
-    batting_second = toss_winner
+    if decision == "bat":
+        batting_first = toss_winner
+        batting_second = toss_loser
+    else:
+        batting_first = toss_loser
+        batting_second = toss_winner
 
-if batting_first == team_1:
-    first_batters = team_1_batters
-    second_batters = team_2_batters
-else:
-    first_batters = team_2_batters
-    second_batters = team_1_batters
+    if batting_first == team_1:
+        first_batters = team_1_batters
+        second_batters = team_2_batters
+    else:
+        first_batters = team_2_batters
+        second_batters = team_1_batters
 
-# ---------- MATCH ----------
+    # ---------- MATCH ----------
 
-first = play_innings(batting_first, first_batters)
-second = play_innings(batting_second, second_batters, target=first)
+    first = play_innings(batting_first, first_batters, max_balls)
+    second = play_innings(batting_second, second_batters, max_balls, target=first)
 
-print("\n----MATCH RESULTS----")
+    print("\n----MATCH RESULTS----")
 
-if second > first:
-    print(f"{batting_second} won")
-elif first > second:
-    print(f"{batting_first} won by {first - second} runs")
-else:
-    print("Match tied")
+    if second > first:
+        print(f"{batting_second} won")
+    elif first > second:
+        print(f"{batting_first} won by {first - second} runs")
+    else:
+        print("Match tied")
+
+play_match()        
