@@ -99,7 +99,7 @@ def play_innings(team_name, batters, max_balls, target=None):
 
 
 def play_match():
-        # ---------- MATCH SETUP ----------
+    # ---------- MATCH SETUP ----------
 
     while True:
         total_overs = input("Match overs: ")
@@ -188,4 +188,19 @@ def play_match():
     else:
         print("Match tied")
 
-play_match()        
+
+while True:
+    print("\n=== CRICKET SCORECARD ===")
+    print("1. Start match")
+    print("2. Exit")
+
+    choice = input("Choose: ").strip()
+
+    if choice == "1":
+        play_match()
+
+    elif choice == "2":
+        print("Goodbye!")
+        break
+    else:
+        print("Type 1 or 2")
